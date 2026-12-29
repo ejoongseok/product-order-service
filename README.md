@@ -13,20 +13,14 @@ Spring Boot로 상품·주문·결제 API를 TDD(인수 테스트 + 단위 테�
 
 ## 패키지 구성
 
-도메인별로 포트·어댑터 구조(`adapter`, `application/port`, `application/service`, `domain`)를 분리하고, 테스트 코드는 RestAssured 기반 API 인수 테스트(`*ApiTest`, `*Steps`)와 도메인 단위 테스트로 나눴습니다.
+도메인별로 포트·어댑터 구조(`adapter`, `application/port`, `application/service`, `domain`)를 분리하고, 테스트는 RestAssured 기반 API 인수 테스트(`*ApiTest`, `*Steps`)와 도메인 단위 테스트로 나눴습니다.
 
-```text
-src/
-├── main/java/com/example/productorderservice/
-│   ├── product/    상품 등록·조회·수정 및 할인 정책(DiscountPolicy)
-│   ├── order/      상품 주문 생성
-│   └── payment/    결제 요청 처리(PaymentGateway)
-└── test/java/com/example/productorderservice/
-    ├── ApiTest.java / DatabaseCleanup.java   테스트 간 DB 초기화 픽스처
-    ├── product/    ProductApiTest, ProductServiceTest, ProductTest, DiscountPolicyTest
-    ├── order/      OrderApiTest, OrderTest
-    └── payment/    PaymentApiTest
-```
+| 도메인 | 구현 범위 | 테스트 |
+| :--- | :--- | :--- |
+| `product` | 상품 등록·조회·수정, 할인 정책(`DiscountPolicy`) | `ProductApiTest`, `ProductServiceTest`, `ProductTest`, `DiscountPolicyTest` |
+| `order` | 상품 주문 생성 | `OrderApiTest`, `OrderTest` |
+| `payment` | 결제 요청 처리(`PaymentGateway`) | `PaymentApiTest` |
+| 공통 테스트 픽스처 | `ApiTest`, `DatabaseCleanup` (테스트 간 DB 초기화) | — |
 
 ## 테스트 실행
 
